@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <style>
+        /* Add the CSS styles here */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('https://images2.alphacoders.com/940/thumb-1920-940.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Set height to fill the viewport */
+            color: #fff; /* Text color */
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+        }
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        ul.inner-list {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        li.inner-item {
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search Results</h1>
+    <ul>
+        {% for document, highlighted_content, term_frequencies in matched_documents %}
+            <li>
+                <h2>{{ document.title }}</h2>
+                <p>{{ highlighted_content|safe }}</p>  <!-- Use |safe to render HTML content -->
+                <ul class="inner-list">
+                    {% for term, frequency in term_frequencies.items %}
+                        <li class="inner-item">{{ term }} (Frequency: {{ frequency }})</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

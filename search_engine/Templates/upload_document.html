@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document</title>
+    <style>
+        /* Add the CSS styles here */
+        .glow-button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff; /* Button background color */
+            color: #fff; /* Button text color */
+            font-size: 16px;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease-in-out; /* Transition effect for the box-shadow */
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px #007bff; /* Add a glowing effect on hover */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('https://images2.alphacoders.com/940/thumb-1920-940.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Set height to fill the viewport */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff; /* Text color */
+        }
+        .content {
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        a {
+            color: #fff; /* Link color */
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Upload Documents (pdf/html/docx/txt)</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="glow-button" type="submit">Upload</button>
+        </form>
+    </div>
+</body>
+</html>

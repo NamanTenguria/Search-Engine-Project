@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# OS files
+.DS_Store
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# Local data directories
+documents/
+search_index/
+search_index/**/*.pst
+search_index/**/*.trm
+search_index/**/MAIN_WRITELOCK
+
+# Logs
+*.log
+
+# IDE/editor
+.idea/
+.vscode/
+*.code-workspace
+
+

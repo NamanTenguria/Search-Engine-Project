@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Form</title>
+    <style>
+        /* Add the CSS styles here */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('https://images2.alphacoders.com/940/thumb-1920-940.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Set height to fill the viewport */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff; /* Text color */
+        }
+        form {
+            text-align: center;
+        }
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 10px;
+        }
+        button[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            background-color: #007bff; /* Button background color */
+            color: #fff; /* Button text color */
+            cursor: pointer;
+            transition: box-shadow 0.3s ease-in-out; /* Transition effect for the box-shadow */
+        }
+        button[type="submit"]:hover {
+            box-shadow: 0 0 20px #007bff; /* Add a glowing effect on hover */
+        }
+    </style>
+</head>
+<body>
+    <form method="GET" action="{% url 'search_view' %}">
+        <input type="text" name="query" placeholder="Enter your search query">
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>

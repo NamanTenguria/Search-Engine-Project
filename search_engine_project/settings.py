@@ -11,6 +11,10 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-j!8!gmavlnw0+1y0^%3rd705tc5(!=9pht7crui65ps!*4lyju'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'dev-only-secret-key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -79,9 +83,9 @@ WSGI_APPLICATION = 'search_engine_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'djongo',
-        'NAME': 'searchengine',
+        'NAME': os.getenv('MONGODB_DB', 'searchengine'),
         'CLIENT': {
-            'host': 'mongodb+srv://oranawade:lkLavI3Ei4efqg2S@searchengine.qp7wwss.mongodb.net/',
+            'host': os.getenv('MONGODB_URI', 'mongodb://localhost:27017'),
         },
     },
 }

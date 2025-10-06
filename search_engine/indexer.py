@@ -1,6 +1,7 @@
 #indexer.py
 import fitz  # PyMuPDF library
 from collections import Counter
+import os
 import pymongo
 
 # Function to index text from a document
@@ -14,10 +15,14 @@ def index_document(content):
     # Sort the index by frequency
     sorted_index = sorted(freq_index.items(), key=lambda x: x[1], reverse=True)
 
-    # MongoDB connection
-    client = pymongo.MongoClient("mongodb+srv://oranawade:lkLavI3Ei4efqg2S@searchengine.qp7wwss.mongodb.net/")  # Change to your MongoDB connection string
-    db = client["searchengine"]  # Change to your desired database name
-    collection = db["index"]  # Change to your desired collection name
+    # MongoDB connection via environment variables
+    mongodb_uri = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
+    mongodb_db = os.getenv("MONGODB_DB", "searchengine")
+    mongodb_collection = os.getenv("MONGODB_INDEX_COLLECTION", "index")
+
+    client = pymongo.MongoClient(mongodb_uri)
+    db = client[mongodb_db]
+    collection = db[mongodb_collection]
 
     # Prepare documents for insertion into MongoDB
     documents = [{"word": word, "frequency": count} for word, count in sorted_index]

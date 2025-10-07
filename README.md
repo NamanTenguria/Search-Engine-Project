@@ -110,11 +110,4 @@ python manage.py collectstatic --noinput
 - If MongoDB SRV URIs are used, ensure `dnspython` is installed (included in requirements).
 - macOS users: If `PyMuPDF` build fails, ensure Xcode Command Line Tools are installed: `xcode-select --install`.
 
-### Security
-- Do not commit real secrets. Use `.env` for local dev and a secret manager in production.
-- Rotate any secrets already committed.
-
-### License
-This project is licensed under the MIT License. See `LICENSE`.
-
 
